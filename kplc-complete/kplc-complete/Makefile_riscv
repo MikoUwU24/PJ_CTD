@@ -1,0 +1,27 @@
+CC = gcc
+CFLAGS ?= -Wall
+RARS_JAR ?= rars1_6.jar
+
+ifeq ($(OS),Windows_NT)
+EXEEXT = .exe
+PYTHON ?= python
+else
+PYTHON ?= python3
+endif
+
+export CC
+
+KPLC = kplc_riscv$(EXEEXT)
+SOURCES = main_riscv.c codegen_riscv.c codegen.c parser.c scanner.c reader.c \
+          charcode.c token.c error.c symtab.c semantics.c debug.c instructions.c
+HEADERS = $(wildcard *.h)
+
+.PHONY: all test
+
+all: $(KPLC)
+
+$(KPLC): $(SOURCES) $(HEADERS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $(SOURCES) $(LDLIBS) -o $@
+
+test: $(KPLC)
+	$(PYTHON) tests/test_riscv.py "$(KPLC)" "$(RARS_JAR)"

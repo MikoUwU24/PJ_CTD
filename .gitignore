@@ -1,0 +1,7 @@
+# Ignored folders
+kplc-complete/report/
+kplc-complete/giaithich/
+
+# Python cache
+**/__pycache__/
+*.pyc
